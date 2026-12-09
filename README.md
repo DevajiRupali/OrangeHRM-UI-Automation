@@ -1,5 +1,7 @@
 # OrangeHRM – HRMS UI Test Automation
 
+[![Tests](https://github.com/DevajiRupali/OrangeHRM-UI-Automation/actions/workflows/tests.yml/badge.svg)](https://github.com/DevajiRupali/OrangeHRM-UI-Automation/actions/workflows/tests.yml)
+
 UI automation for the public [OrangeHRM demo](https://opensource-demo.orangehrmlive.com) (open-source HR system)
 using **Java 17 · Selenium 4 · TestNG · Maven · Page Object Model · Extent Reports · GitHub Actions**.
 
