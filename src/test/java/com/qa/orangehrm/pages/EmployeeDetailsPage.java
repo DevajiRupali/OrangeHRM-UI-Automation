@@ -22,7 +22,12 @@ public class EmployeeDetailsPage extends OxdPage {
         }
     }
 
+    /** The header is filled in by an API call after the page opens - wait until it has text. */
     public String fullName() {
+        wait.until(d -> {
+            String t = d.findElement(fullName).getText().trim();
+            return !t.isEmpty() ? t : null;
+        });
         return text(fullName);
     }
 }

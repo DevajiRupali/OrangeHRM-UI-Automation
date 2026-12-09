@@ -27,7 +27,8 @@ public abstract class OxdPage extends BasePage {
 
     /** Input that sits under a visible label, e.g. labelInput("Employee Id"). */
     protected By labelInput(String label) {
-        return By.xpath("//label[normalize-space()='" + label + "']/ancestor::div[contains(@class,'oxd-input-group')]//input");
+        // <div class="oxd-input-group"> <div class="..label-wrapper"><label>X</label></div> <div><input/></div> </div>
+        return By.xpath("//label[normalize-space()='" + label + "']/parent::div/following-sibling::div//input");
     }
 
     protected void waitForLoader() {
