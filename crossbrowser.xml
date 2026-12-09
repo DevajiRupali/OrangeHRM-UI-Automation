@@ -1,0 +1,36 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="OrangeHRM - Cross Browser" verbose="1" parallel="tests" thread-count="3">
+    <listeners>
+        <listener class-name="com.qa.orangehrm.listeners.TestListener"/>
+    </listeners>
+    <test name="chrome">
+        <parameter name="browser" value="chrome"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <classes>
+            <class name="com.qa.orangehrm.tests.LoginTest"/>
+            <class name="com.qa.orangehrm.tests.DashboardTest"/>
+            <class name="com.qa.orangehrm.tests.EmployeeTest"/>
+            <class name="com.qa.orangehrm.tests.AdminUsersTest"/>
+        </classes>
+    </test>
+    <test name="edge">
+        <parameter name="browser" value="edge"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <classes>
+            <class name="com.qa.orangehrm.tests.LoginTest"/>
+            <class name="com.qa.orangehrm.tests.DashboardTest"/>
+            <class name="com.qa.orangehrm.tests.EmployeeTest"/>
+            <class name="com.qa.orangehrm.tests.AdminUsersTest"/>
+        </classes>
+    </test>
+    <test name="firefox">
+        <parameter name="browser" value="firefox"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <classes>
+            <class name="com.qa.orangehrm.tests.LoginTest"/>
+            <class name="com.qa.orangehrm.tests.DashboardTest"/>
+            <class name="com.qa.orangehrm.tests.EmployeeTest"/>
+            <class name="com.qa.orangehrm.tests.AdminUsersTest"/>
+        </classes>
+    </test>
+</suite>
