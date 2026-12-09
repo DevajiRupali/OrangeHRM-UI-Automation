@@ -10,18 +10,21 @@ import org.openqa.selenium.WebElement;
 /** Admin > User Management > Users (/admin/viewSystemUsers). */
 public class SystemUsersPage extends OxdPage {
 
+    /** First input in the filter card is "Username". */
+    private final By usernameFilter = By.cssSelector(".oxd-table-filter input.oxd-input");
+
     public SystemUsersPage(WebDriver driver) {
         super(driver);
     }
 
     public SystemUsersPage open() {
         open("/admin/viewSystemUsers");
-        visible(labelInput("Username"));
+        visible(usernameFilter);
         return this;
     }
 
     public void searchByUsername(String username) {
-        type(labelInput("Username"), username);
+        type(usernameFilter, username);
         click(submitButton);
         waitForLoader();
     }
