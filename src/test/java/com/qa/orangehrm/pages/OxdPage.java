@@ -61,7 +61,13 @@ public abstract class OxdPage extends BasePage {
         return isDisplayed(noRecords);
     }
 
+    /** Waits for the validation text to render before counting (findElements alone does not wait). */
     public int requiredErrors() {
+        try {
+            wait.until(ExpectedConditions.presenceOfElementLocated(requiredMsg));
+        } catch (org.openqa.selenium.TimeoutException e) {
+            return 0;
+        }
         return driver.findElements(requiredMsg).size();
     }
 }
